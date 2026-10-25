@@ -1,0 +1,53 @@
+PACHECO PANIFICADORA — NOVO CARDÁPIO
+===================================
+
+Esta pasta contém a versão redesenhada do site, pronta para publicação como site estático.
+
+ARQUIVOS
+- index.html: página do cardápio, cabeçalho, destaques e horários.
+- styles.css: todo o visual, versões para celular e tema claro/escuro.
+- script.js: catálogo com 42 produtos, valores, busca, favoritos, filtros, ordenação e detalhes.
+- favicon.svg: ícone do site.
+- imagem-indisponivel.svg: imagem alternativa em caso de falha ao carregar uma foto.
+
+COMO USAR
+1. Extraia o ZIP.
+2. Abra o index.html no navegador para ver o site.
+3. Para publicar, envie os cinco arquivos acima para a RAIZ do seu repositório
+   no GitHub (ou para um site estático no Render/Vercel/Netlify).
+4. Ao substituir o site antigo no GitHub, o GitHub Pages passará a usar o novo
+   index.html. Revise os valores e horários antes de publicar.
+
+IMPORTANTE SOBRE AS FOTOS
+As fotos REAIS de cada produto continuam sendo exibidas diretamente do repositório
+público original:
+https://github.com/adrielllop/Pacheco-cardapio
+
+Não foi possível incorporar os arquivos JPG originais ao ZIP neste ambiente.
+Por isso, para exibir as fotos, o dispositivo precisa estar conectado à internet,
+e o repositório original precisa continuar público e manter as mesmas imagens.
+Se as fotos não carregarem, o site mostra uma imagem substituta.
+
+Se você quiser um site totalmente independente do repositório original:
+1. No GitHub, baixe o ZIP do repositório original (Code > Download ZIP).
+2. Copie os JPGs dele para ESTA mesma pasta, junto ao index.html.
+3. Abra script.js e troque a linha IMAGE_BASE por:
+   const IMAGE_BASE = './';
+4. No index.html, troque os três caminhos de imagens que começam com
+   https://raw.githubusercontent.com/... por seus nomes JPG correspondentes.
+5. Inclua os JPGs no ZIP e publique tudo junto.
+
+PERSONALIZAÇÃO
+- Produtos, preços e ingredientes: edite a constante ITEMS em script.js.
+- Categorias: edite CATEGORIES em script.js.
+- Cores e tamanhos: edite o início de styles.css.
+- Horário: altere o texto em index.html e os horários da função siteHours em script.js.
+- Botão 'Saiba mais': aponta para o site público já mencionado no projeto antigo.
+
+O cardápio é de CONSULTA. Não há pagamento, finalização de compra,
+WhatsApp automático, carrinho, nem emissão de pedidos.
+O status aberto/fechado usa o horário cadastrado e o fuso America/Sao_Paulo;
+feriados e horários extraordinários não são previstos.
+
+Projeto redesenhado em outubro de 2026. Conteúdo preservado do repositório
+público informado pelo solicitante; revise os dados com o estabelecimento.

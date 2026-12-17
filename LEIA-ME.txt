@@ -6,6 +6,7 @@ Esta pasta contém a versão redesenhada do site, pronta para publicação como 
 ARQUIVOS
 - index.html: página do cardápio, cabeçalho, destaques e horários.
 - styles.css: todo o visual, versões para celular e tema claro/escuro.
+- effects.css / effects.js: efeitos visuais e interações.
 - script.js: catálogo com 42 produtos, valores, busca, favoritos, filtros, ordenação e detalhes.
 - favicon.svg: ícone do site.
 - imagem-indisponivel.svg: imagem alternativa em caso de falha ao carregar uma foto.
@@ -18,30 +19,21 @@ COMO USAR
 4. Ao substituir o site antigo no GitHub, o GitHub Pages passará a usar o novo
    index.html. Revise os valores e horários antes de publicar.
 
-IMPORTANTE SOBRE AS FOTOS
-As fotos REAIS de cada produto continuam sendo exibidas diretamente do repositório
-público original:
-https://github.com/adrielllop/Pacheco-cardapio
-
-Não foi possível incorporar os arquivos JPG originais ao ZIP neste ambiente.
-Por isso, para exibir as fotos, o dispositivo precisa estar conectado à internet,
-e o repositório original precisa continuar público e manter as mesmas imagens.
-Se as fotos não carregarem, o site mostra uma imagem substituta.
-
-Se você quiser um site totalmente independente do repositório original:
-1. No GitHub, baixe o ZIP do repositório original (Code > Download ZIP).
-2. Copie os JPGs dele para ESTA mesma pasta, junto ao index.html.
-3. Abra script.js e troque a linha IMAGE_BASE por:
-   const IMAGE_BASE = './';
-4. No index.html, troque os três caminhos de imagens que começam com
-   https://raw.githubusercontent.com/... por seus nomes JPG correspondentes.
-5. Inclua os JPGs no ZIP e publique tudo junto.
+FOTOS E EFEITOS (NOVO)
+- As 43 fotos (otimizadas e realçadas) ficam na mesma pasta dos demais arquivos, sem subpastas,
+  então o site funciona offline. Envie todos os arquivos juntos para a raiz do GitHub.
+- effects.css e effects.js trazem: magnetic button, cursor spotlight, tilt card, scroll reveal,
+  nav fixa inteligente, feedback ao tocar/passar o mouse, dropdown de categorias, cursor
+  personalizado, scroll suave e botão de voltar ao topo com progresso.
+- Figuras animadas no topo: grãos de café, espigas de trigo, vapor e poeira dourada.
+- Em celular os efeitos de mouse (cursor, tilt, magnetic) ficam desligados automaticamente,
+  e quem usa "reduzir movimento" no sistema recebe o site sem animações.
 
 PERSONALIZAÇÃO
 - Produtos, preços e ingredientes: edite a constante ITEMS em script.js.
 - Categorias: edite CATEGORIES em script.js.
 - Cores e tamanhos: edite o início de styles.css.
-- Horário: altere o texto em index.html e os horários da função siteHours em script.js.
+- Horário: altere o texto em index.html e os horários da função siteHours em script.js (hoje: seg-sáb 5h30-22h, dom 5h30-13h).
 - Botão 'Saiba mais': aponta para o site público já mencionado no projeto antigo.
 
 O cardápio é de CONSULTA. Não há pagamento, finalização de compra,

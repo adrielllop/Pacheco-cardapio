@@ -1,8 +1,7 @@
 /* PACHECO PANIFICADORA · Catálogo e interações sem bibliotecas externas.
-   Fotos oficiais vêm do repositório público indicado pelo proprietário.
-   Para uso 100% offline, coloque as imagens ao lado dos arquivos e mude IMAGE_BASE para './'. */
+   As fotos ficam na mesma pasta dos arquivos (versão offline, otimizada). */
 'use strict';
-const IMAGE_BASE = 'https://raw.githubusercontent.com/adrielllop/Pacheco-cardapio/main/';
+const IMAGE_BASE = './';
 const CATEGORIES = [
   {id:'mistos', name:'Mistos da casa', short:'Mistos', subtitle:'Feitos com capricho'},
   {id:'paes', name:'Pães e lanches', short:'Pães e lanches', subtitle:'A qualquer hora do dia'},
@@ -178,13 +177,11 @@ function handleModalKey(e){
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
 }
 function siteHours(){
-  const dateParts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false,hourCycle:'h23'}).formatToParts(new Date());
-  const obj=Object.fromEntries(dateParts.map(p=>[p.type,p.value]));
-  const sunday=obj.weekday==='Sun';const current=Number(obj.hour)%24*60+Number(obj.minute);const opening=sunday?330:360;const closing=sunday?720:1200;
-  const open=current>=opening&&current<closing;
-  const tomorrowSunday=obj.weekday==='Sat';
-  const nextOpening=tomorrowSunday?'5h30':'6h';
-  const label=open?`Aberto agora · até ${sunday?'12h':'20h'}`:(current<opening?`Fechado agora · abre às ${sunday?'5h30':'6h'}`:`Fechado agora · abre amanhã às ${nextOpening}`);
+  const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false,hourCycle:'h23'}).formatToParts(new Date());
+  const obj=Object.fromEntries(parts.map(p=>[p.type,p.value]));
+  const sunday=obj.weekday==='Sun';const current=Number(obj.hour)%24*60+Number(obj.minute);
+  const opening=330,closing=sunday?780:1320;const open=current>=opening&&current<closing;
+  const label=open?`Aberto agora · até ${sunday?'13h':'22h'}`:(current<opening?'Fechado agora · abre às 5h30':'Fechado agora · abre amanhã às 5h30');
   return{open,label};
 }
 function updateHours(){const status=siteHours();for(const sel of ['#hero-status','#hours-status']){const el=$(sel);el.replaceChildren(elt('span','status-indicator '+(status.open?'is-open':'is-closed')),elt('span','',status.label))}}
